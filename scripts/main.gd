@@ -687,9 +687,9 @@ func _roll_skin_reward(crate_type:String) -> void:
 		if roll > 0.82: rarity_index = 4
 		if roll > 0.97: rarity_index = 5
 	var candidates:Array[Dictionary] = []
+	var target:String = ["شائع","غير شائع","نادر","ملحمي","أسطوري","خرافي"][rarity_index]
 	for item in skin_catalog:
 		var rarity_name:String = str(item["rarity"])
-	var target: String = ["شائع", "غير شائع", "نادر", "ملحمي", "أسطوري", "خرافي"][rarity_index]
 		if rarity_name == target:
 			candidates.append(item)
 	if candidates.is_empty():
