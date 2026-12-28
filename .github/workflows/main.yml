@@ -1,0 +1,28 @@
+name: Project Sanity Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required Godot files
+        run: |
+          test -f project.godot
+          test -f Main.tscn
+          test -f scripts/main.gd
+
+      - name: Check for auto-translated GDScript keywords
+        run: |
+          if grep -Eq '^\s*(يمتد|ثابت|دالة|إشارة|تعداد)\b' scripts/main.gd; then
+            echo "Detected Arabic-translated GDScript keywords in scripts/main.gd"
+            exit 1
+          fi
